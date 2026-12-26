@@ -18,7 +18,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CATALOG = JSON.parse(readFileSync(join(ROOT, "skills-catalog.json"), "utf8"));
 
 /** Names of the projects these skills came from; none may appear in them. */
-const PROJECT_NAMES = /kaname|abastio|clean ?queen|rsat\//i;
+const PROJECT_NAMES = /kaname|abastio|clean ?queen|rsat\/|\bryo\b/i;
 
 /** Markdown link to a relative path: `[text](path)`, without URLs or anchors. */
 const RELATIVE_LINK = /\]\((?!https?:|#|mailto:)([^)#\s]+)/g;

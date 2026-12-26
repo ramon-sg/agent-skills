@@ -1,0 +1,17 @@
+# flutter-ios-remote en este repo
+
+Lo propio de este repo para la skill `flutter-ios-remote`. Este archivo es del
+repo: edítalo; las actualizaciones de la skill no lo tocan. Lo que dejes como
+está usa lo que dice la skill.
+
+## Publicar
+
+- **Opciones de `publish`:** ninguna (por ejemplo `--logs`, `--slug mi-app`).
+- **Opciones de Flutter, tras `--`:** ninguna (por ejemplo `--flavor staging -t lib/main_staging.dart`).
+- **Antes de publicar:** `flutter analyze` y `flutter test`.
+
+## Logs
+
+- **Dónde está `remote_log.dart`:** (sin instalar).
+- **Eventos propios de esta app:** (ninguno: qué significa cada `type`).
+- **Nunca se envía:** claves, tokens, datos bancarios, ni texto escrito por la persona o mostrado en pantalla.
