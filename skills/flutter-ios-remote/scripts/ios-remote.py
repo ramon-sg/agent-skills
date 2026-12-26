@@ -146,12 +146,12 @@ def stop_server():
     pid_file.unlink()
 
 
-def start_server(owner):
+def start_server(host, owner):
     """Deja corriendo la versión actual y devuelve su puerto."""
     current = config()
     port = current.get("port", FIRST_PORT)
-    if current.get("owner") != owner:
-        write(HOME / "config.json", json.dumps({"port": port, "owner": owner}))
+    if (current.get("host"), current.get("owner")) != (host, owner):
+        write(HOME / "config.json", json.dumps({"port": port, "host": host, "owner": owner}))
     if not SERVER.exists() or SERVER.read_bytes() != SOURCE.read_bytes():
         write(SERVER, SOURCE.read_text(encoding="utf-8"))
     wanted = run([sys.executable, "-B", "-c", "import server; print(server.VERSION)"], cwd=HOME).stdout.strip()
@@ -165,7 +165,7 @@ def start_server(owner):
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
-        write(HOME / "config.json", json.dumps({"port": port, "owner": owner}))
+        write(HOME / "config.json", json.dumps({"port": port, "host": host, "owner": owner}))
     if AGENT.exists():
         run(["launchctl", "bootstrap", f"gui/{os.getuid()}", AGENT])
     else:
@@ -188,7 +188,7 @@ def expose():
     host, owner = network()
     previous = config().get("port", FIRST_PORT)
     routed = check_route(host, previous)
-    port = start_server(owner)
+    port = start_server(host, owner)
     if not routed or port != previous:
         result = tailscale("serve", "--bg", "--https=443", f"--set-path={MOUNT}", f"http://127.0.0.1:{port}")
         if result.returncode:
@@ -425,8 +425,7 @@ def service(args):
             AGENT.unlink()
         print("Arranque automático quitado. `start` enciende el servidor a mano.")
         return
-    _, owner = network()
-    start_server(owner)
+    start_server(*network())
     stop_server()
     AGENT.parent.mkdir(parents=True, exist_ok=True)
     # /usr/bin/python3 no cambia de ruta al actualizar Homebrew.

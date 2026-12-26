@@ -22,6 +22,9 @@ const SCRIPTS = join(dirname(fileURLToPath(import.meta.url)), "..", "skills", "f
 /** Account that owns the Mac. */
 const OWNER = "ana@github";
 
+/** Name of the Mac in Tailscale. */
+const HOST = "mac.example.ts.net";
+
 /** Random name of the published files. */
 const TOKEN = "0123456789abcdef0123456789abcdef";
 
@@ -77,7 +80,7 @@ function addApp(slug, app = {}) {
  */
 function call(path, { method = "GET", headers = { "Tailscale-User-Login": OWNER }, body = "" } = {}) {
   return new Promise((resolve, reject) => {
-    const sent = request({ host: "127.0.0.1", port, path, method, headers: { ...headers, "Content-Length": Buffer.byteLength(body) } }, (response) => {
+    const sent = request({ host: "127.0.0.1", port, path, method, headers: { Host: HOST, ...headers, "Content-Length": Buffer.byteLength(body) } }, (response) => {
       let text = "";
       response.on("data", (chunk) => (text += chunk));
       response.on("end", () => resolve({ status: response.statusCode, text }));
@@ -103,7 +106,7 @@ before(async () => {
   home = join(base, "home");
   mkdirSync(home);
   port = await freePort();
-  writeFileSync(join(home, "config.json"), JSON.stringify({ port, owner: OWNER }));
+  writeFileSync(join(home, "config.json"), JSON.stringify({ port, host: HOST, owner: OWNER }));
   addApp("tienda", { name: "<script>x</script>", logs: true });
   addApp("callada");
   server = spawn("python3", ["-B", join(SCRIPTS, "server.py"), home], { stdio: "ignore" });
@@ -126,6 +129,13 @@ describe("server", () => {
       assert.equal((await call(path)).status, 200, path);
       assert.equal((await call(path, { headers: {} })).status, 403, path);
       assert.equal((await call(path, { headers: { "Tailscale-User-Login": "otra@github" } })).status, 403, path);
+    }
+  });
+
+  test("a web page that points its domain at this Mac cannot pose as the owner", async () => {
+    for (const host of ["evil.example", `127.0.0.1:${port}`, `localhost:${port}`]) {
+      assert.equal((await call("/", { headers: { "Tailscale-User-Login": OWNER, Host: host } })).status, 403, host);
+      assert.equal((await call("/logs/tienda", { method: "POST", headers: { ...LOG_HEADERS, Host: host }, body: "{}" })).status, 403, host);
     }
   });
 

@@ -81,8 +81,11 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def is_owner(self):
-        owner = load(self.root / "config.json").get("owner")
-        if owner and self.headers.get("Tailscale-User-Login") == owner:
+        config = load(self.root / "config.json")
+        owner, host = config.get("owner"), config.get("host")
+        # Sin revisar Host, una página web abierta en este Mac podría apuntar su dominio a 127.0.0.1
+        # (DNS rebinding) y mandar ella misma el encabezado de identidad.
+        if owner and host and self.headers.get("Host") == host and self.headers.get("Tailscale-User-Login") == owner:
             return True
         self.reply(403, "Solo para la cuenta de Tailscale dueña de este Mac.".encode())
         return False
