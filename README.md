@@ -1,6 +1,6 @@
 # agent-skills
 
-Skills de agente que sirven en cualquier proyecto: planificar, explicar en lenguaje llano, mostrar mockups en el navegador, revisar un cambio y juzgar tests. Se instalan con [`@ramon-sg/skills-manager`](https://github.com/ramon-sg/skills-manager), que las copia a `.agents/skills/` del repo para que funcionen también en las sesiones de Claude en la nube.
+Skills de agente que sirven en cualquier proyecto: planificar, explicar en lenguaje llano, mostrar mockups en el navegador, revisar un cambio, juzgar tests e instalar una app Flutter en el iPhone a distancia. Se instalan con [`@ramon-sg/skills-manager`](https://github.com/ramon-sg/skills-manager), que las copia a `.agents/skills/` del repo para que funcionen también en las sesiones de Claude en la nube.
 
 ## Skills
 
@@ -11,6 +11,7 @@ Skills de agente que sirven en cualquier proyecto: planificar, explicar en lengu
 | `visual-preview` | Planes y escritura | Mockups en HTML en una pestaña del navegador que se recarga sola, para decidir pantallas y layouts viéndolos; el usuario elige con un clic. Requiere Node | — |
 | `code-audit` | Calidad | Una revisión antes del PR, proporcional al cambio, que termina con un veredicto JSON | `test-audit` |
 | `test-audit` | Calidad | Si los tests prueban de verdad lo que dicen, con puertas de determinismo y mutación | — |
+| `flutter-ios-remote` | Apps móviles | Instalar y actualizar una app Flutter en tu iPhone desde cualquier red, con un link privado de Tailscale, y leer sus logs. Requiere un Mac con Xcode | — |
 
 Las skills están en español. Cada una es una carpeta en `skills/`, y `skills-catalog.json` las lista con su categoría, lo que necesitan y sus archivos editables.
 
@@ -33,7 +34,7 @@ Commitea lo que queda en `.agents/`: así las skills llegan también a la nube.
 
 ## Lo propio de cada repo: `project.md`
 
-`planning`, `code-audit` y `test-audit` traen un `project.md.template`. Al instalarlas se crea `project.md` a partir de él, y ese archivo es del repo:
+`planning`, `code-audit`, `test-audit` y `flutter-ios-remote` traen un `project.md.template`. Al instalarlas se crea `project.md` a partir de él, y ese archivo es del repo:
 
 - **Qué va ahí:** la carpeta de planes y sus topes, la rama base, los comandos de lint y tests, las convenciones por ruta, los riesgos conocidos y los casos reales.
 - **Se puede editar:** `check` no lo marca, y las actualizaciones lo conservan.
@@ -67,7 +68,7 @@ Si el repo no tiene ese archivo o no fija la herramienta, la skill sigue sin ell
 npm install && npm test
 ```
 
-Los tests comprueban que el catálogo y las carpetas coincidan, que los links entre skills resuelvan, que ninguna skill nombre el proyecto del que salió ni escriba `npx`, el script de `planning`, el servidor de `visual-preview` y una instalación completa con `skills-manager`.
+Los tests comprueban que el catálogo y las carpetas coincidan, que los links entre skills resuelvan, que ninguna skill nombre el proyecto del que salió ni escriba `npx`, el script de `planning`, el servidor de `visual-preview`, el de `flutter-ios-remote` y una instalación completa con `skills-manager`.
 
 ## Relacionados
 
