@@ -71,7 +71,7 @@ Los tests comprueban que el catálogo y las carpetas coincidan, que los links en
 
 ## Relacionados
 
-- [`issue-flow`](https://github.com/ramon-sg/issue-flow): flujo de issue a PR con worktrees, y las skills que lo usan.
+- [`issue-flow`](https://github.com/ramon-sg/issue-flow): flujo de issue a PR con worktrees, y las skills que lo usan. Si el repo tiene sus skills, `planning` propone un grupo de temas (`topics`) cuando el trabajo no cabe en un plan, y en una issue con el label `autopilot` no espera la aprobación.
 - [`skills-manager`](https://github.com/ramon-sg/skills-manager): instala y actualiza estas skills.
 
 ## Licencia
