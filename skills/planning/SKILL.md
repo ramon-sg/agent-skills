@@ -33,6 +33,7 @@ escribir. Si no existe o sigue igual que la plantilla, vale lo de esta skill.
 | Bug cuya causa no es obvia o cruza varios módulos | Plan `type: bug`, de una etapa |
 | Feature nueva o con dudas sobre el enfoque | Plan `type: feature` |
 | Refactor que toca varios módulos | Plan `type: refactor`, en etapas que se pueden mergear solas |
+| Trabajo que no cabe en un solo plan, en un repo con la skill `topics` | Un grupo de temas (`/topics new`), no varios planes |
 
 ## Topes
 
@@ -43,6 +44,9 @@ hay muchas etapas, "Después" las resume en una frase y cada etapa se
 explica en su título. El tope de "En simple" y la forma son duros: un plan no se entrega con errores, se
 recorta o se parte, nunca se sube el tope. Los otros dos son una guía: el
 script avisa y quien escribe decide si sobra algo.
+
+Si ni recortado cabe y el repo tiene la skill `topics`, no lo partas en varios
+planes: propón un grupo (`/topics new`). Sin esa skill, se parte.
 
 | Tipo | "En simple" (duro) | Hechos comprobados `V` (aviso) | Plan completo (aviso) |
 |---|---|---|---|
@@ -176,6 +180,15 @@ Partes, en este orden y ninguna más:
    supuestos `S`. **No se escribe código hasta que responde y lo aprueba.**
    Sin usuario (sesión desatendida), queda en `draft` con sus preguntas y
    se dice.
+
+   **Excepción, `autopilot`:** si la persona empezó una issue con ese label y
+   el repo tiene la guía `autopilot.md` de `start-issue`, no esperes la
+   aprobación. Responde las "Preguntas para ti" como dice esa guía; la
+   respuesta pasa al plan. Si una cae en «Parar y preguntar», no la decidas:
+   el plan queda en `draft` y el trabajo se detiene como dice la guía. Sin
+   preguntas abiertas, el plan pasa a `in-progress` y la etapa a `en curso`.
+   Sus decisiones se anotan también en `docs/topics/decisions/<id>.md` si la
+   issue es de un tema; si no, en el cuerpo del PR.
 
 | El contraste encuentra | Qué haces |
 |---|---|
